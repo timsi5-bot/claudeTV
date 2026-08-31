@@ -1,0 +1,29 @@
+# NEVER-DISABLE list for this TV (Hisense 65A6BG, Google TV).
+#
+# One package name per line, exact match. `disable-batch.sh` refuses to
+# touch anything listed here (plus anything matching *.inputmethod.*).
+#
+# ---- Universal Google TV / AOSP packages (safe to trust, same on every
+#      Google TV certified device regardless of brand) ----
+com.google.android.tv.remote.service
+com.google.android.gms
+com.google.android.gsf
+com.android.vending
+com.android.location.fused
+com.google.android.apps.tv.launcherx
+#
+# ---- Hisense-specific packages (NOT filled in yet) ----
+# There is no reliable public list of Hisense's package names for the
+# Inputs/Source quick panel, the Bluetooth remote pairing service, or the
+# HDMI/antenna TvInputService (the ones the original TCL-based instructions
+# named as com.tcl.suspension, com.tcl.tv, com.tcl.tvinput,
+# com.tcl.tcl_bt_rcu_service, com.tcl.autopair). Guessing these would be
+# unsafe, since disabling the wrong one can brick input switching or the
+# remote.
+#
+# Before batch 1: run scripts/find-candidates.sh on the real TV, read the
+# candidate list it prints, and add the Hisense equivalents you identify
+# below, one per line, e.g.:
+# com.hisense.something.quicksettings
+# com.hisense.something.tvinput
+# com.hisense.something.rcuservice
